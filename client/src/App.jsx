@@ -55,7 +55,7 @@ const App = () => {
         path="/"
         element={
           userData?.assistantImage && userData.assistantName ? (
-            <HomePage />
+            <HomePage /> 
           ) : (
             <Navigate to="/create" />
           )
