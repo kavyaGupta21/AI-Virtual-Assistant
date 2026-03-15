@@ -10,6 +10,6 @@ export const isAuth = async (req, res, next) => {
     req.userId = decoded.userId;
     next();
   } catch (error) {
-    return res.status(500).json({ message5: "IisAuth error" });
+    return res.status(401).json({ message: "Invalid token" });
   }
 };

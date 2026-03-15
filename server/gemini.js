@@ -162,7 +162,8 @@ Now your userInput - ${command}
     }
     catch(error)
     {
-            console.log("error in gemini api",error)
+            console.log("error in gemini api",error.message)
+            throw error;
     }
 }
 export default geminiResponse;

@@ -22,14 +22,14 @@ const HomePage = () => {
       const query = encodeURIComponent(userInput);
       window.open(
         `https://www.youtube.com/results?search_query=${query}`,
-        "_blank"
+        "_blank",
       );
       speak("Here are the YouTube search results for " + userInput);
     } else if (type === "youtube-play") {
       const query = encodeURIComponent(userInput);
       window.open(
         `https://www.youtube.com/results?search_query=${query}`,
-        "_blank"
+        "_blank",
       );
       speak("Playing " + userInput + " on YouTube");
     } else if (type === "whatsaap-open") {
@@ -102,6 +102,40 @@ const HomePage = () => {
     } else if (type === "read-messages") {
       speak(response);
       alert("Unread Messages: " + response);
+    } else if (type === "open-app") {
+      // Parse the app name from userInput
+      const appName = userInput.toLowerCase();
+      const appUrls = {
+        youtube: "https://www.youtube.com/",
+        instagram: "https://www.instagram.com/",
+        facebook: "https://www.facebook.com/",
+        twitter: "https://www.twitter.com/",
+        linkedin: "https://www.linkedin.com/",
+        github: "https://www.github.com/",
+        gmail: "https://mail.google.com/",
+        google: "https://www.google.com/",
+        pinterest: "https://www.pinterest.com/",
+        spotify: "https://www.spotify.com/",
+        whatsapp: "https://web.whatsapp.com/",
+        maps: "https://maps.google.com/",
+      };
+
+      let opened = false;
+      for (const [app, url] of Object.entries(appUrls)) {
+        if (appName.includes(app)) {
+          window.open(url, "_blank");
+          opened = true;
+          break;
+        }
+      }
+
+      if (opened) {
+        speak(response);
+      } else {
+        speak("Sorry, I couldn't find that app. Please try a different one.");
+      }
+    } else if (type === "general") {
+      speak(response);
     } else {
       speak(response);
     }

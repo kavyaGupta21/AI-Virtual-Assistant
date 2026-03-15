@@ -12,8 +12,10 @@ const app = express();
 
 
 app.use(cors({
-    origin: "http://localhost:5173", // Adjust this to your client URL
-    credentials: true, // Allow cookies to be sent
+    origin: ["http://localhost:5173", "http://localhost:5174"],
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
 }))
 const port = process.env.PORT || 5000;
 app.use(cookieParser());

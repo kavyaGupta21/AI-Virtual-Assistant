@@ -17,17 +17,40 @@ function UserContext({ children }) {
       setUserData(result.data);
       console.log(result.data);
     } catch (error) {
-      console.error("Error fetching current user:", error);
+      // Silently handle unauthorized - user is not logged in yet
+      if (error.response?.status !== 401) {
+        console.error("Error fetching current user:", error);
+      }
     }
   };
   const getGiminiResponse = async (command) => {
     try {
+      const payload = { command };
+      // Try to get browser geolocation and include it in the request
+      if (typeof navigator !== "undefined" && navigator.geolocation) {
+        try {
+          const pos = await new Promise((resolve, reject) => {
+            navigator.geolocation.getCurrentPosition(resolve, reject, {
+              timeout: 5000,
+            });
+          });
+          payload.lat = pos.coords.latitude;
+          payload.lon = pos.coords.longitude;
+        } catch (geoErr) {
+          // If geolocation fails or user denies permission, continue without coords
+          console.warn(
+            "Geolocation not available or denied:",
+            geoErr.message || geoErr,
+          );
+        }
+      }
+
       const result = await axios.post(
         `${serverUrl}/api/user/asktoassistant`,
-        { command },
+        payload,
         {
           withCredentials: true,
-        }
+        },
       );
       console.log("gemini response:", result.data);
       return result.data;
