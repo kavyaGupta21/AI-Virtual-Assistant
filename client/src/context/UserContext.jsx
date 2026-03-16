@@ -5,7 +5,7 @@ import axios from "axios";
 export const userDataContext = createContext();
 
 function UserContext({ children }) {
-  const serverUrl = "http://localhost:5000";
+  const serverUrl = "https://ai-virtual-assistant-ocmt.onrender.com";
   const [userData, setUserData] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
   const [aiName, setAiName] = useState("");
